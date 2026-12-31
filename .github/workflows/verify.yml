@@ -1,0 +1,38 @@
+name: Verify STRATOS
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Check JavaScript and offline inventory
+        run: |
+          for file in docs/*.js; do node --check "$file"; done
+          node tools/offline.cjs --check
+          node tests/pwa.cjs
+      - name: Check controls and SF-27A geometry
+        run: |
+          node tests/pitch.cjs
+          node tests/airframe.cjs
+      - name: Check all three missions
+        run: |
+          if ! command -v convert >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y imagemagick
+          fi
+          node tests/trials.cjs
