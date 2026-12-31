@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#08111b">
+<meta name="description" content="駕駛 SF-27A 游隼，體驗峽谷追擊、極夜纏鬥與海島自由飛行。支援鍵鼠、觸控與離線遊玩。">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="蒼穹戰線">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="media/apple-touch-icon.png">
+<title>STRATOS｜蒼穹戰線</title>
+<link rel="icon" href="media/mark.svg">
+<link rel="preload" as="image" href="media/canyon.webp">
+<link rel="preload" as="font" href="media/zh.woff" type="font/woff" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<symbol id="i-guide" viewBox="0 0 24 24"><path d="M3 5.5q5-2 9 .5 4-2.5 9-.5v14q-5-2-9 .5-4-2.5-9-.5zM12 6v14"/></symbol>
+<symbol id="i-sound" viewBox="0 0 24 24"><path d="M11 3.5 5.7 8H2.5v8h3.2l5.3 4.5zM15 8a6 6 0 0 1 0 8M18 4.5a10 10 0 0 1 0 15"/></symbol>
+<symbol id="i-mute" viewBox="0 0 24 24"><path d="M11 3.5 5.7 8H2.5v8h3.2l5.3 4.5zM16 9l6 6m-6 0 6-6"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><path d="M10 2h4l.7 2.5 2.4 1.3 2.5-.5 2 3.4-1.8 2v2.6l1.8 2-2 3.4-2.5-.5-2.4 1.3L14 22h-4l-.7-2.5-2.4-1.3-2.5.5-2-3.4 1.8-2v-2.6l-1.8-2 2-3.4 2.5.5 2.4-1.3z"/><circle cx="12" cy="12" r="3.5"/></symbol>
+<symbol id="i-full" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+<symbol id="i-exit" viewBox="0 0 24 24"><path d="M9 3v6H3m18 0h-6V3m0 18v-6h6M3 15h6v6"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 1v6m0 10v6M1 12h6m10 0h6"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></symbol>
+<symbol id="i-day" viewBox="0 0 24 24"><path d="M2 18h20M5 22h14M6 15a6 6 0 1 1 12 0M12 3v3M3.5 6.5l2.2 2.2M1 13h2.5M20.5 13H23M18.3 8.7l2.2-2.2"/></symbol>
+<symbol id="i-night" viewBox="0 0 24 24"><path d="M11 3a9 9 0 1 0 10 11A8 8 0 0 1 11 3Z M17 3v5m-2.5-2.5h5"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="i-jet" viewBox="0 0 24 24"><path d="M12 0c1 0 1.55 3.1 1.7 4.6l.2 3.3L22 14v2l-8.2-2.2-.3 5.1 3.1 2.8v1.5L12 22l-4.6 1.2v-1.5l3.1-2.8-.3-5.1L2 16v-2l8.1-6.1.2-3.3C10.45 3.1 11 0 12 0Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+<symbol id="i-record" viewBox="0 0 24 24"><path d="M4 3h13v18H4zM7.5 8h6M7.5 12h4M20 4v15"/></symbol>
+<symbol id="i-install" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M3 15v5h18v-5"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 4v16M17 4v16" stroke-width="3.5"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><path d="M2 7h5l2-3h6l2 3h5v13H2z"/><circle cx="12" cy="13" r="4"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10" stroke-width="3"/></symbol>
+</defs></svg>
+<main id="hangar">
+ <div id="scenery" aria-hidden="true"><div class="shown"></div><div></div><div></div></div>
+ <header>
+ <div class="brand" aria-label="STRATOS 蒼穹戰線">
+  <img src="media/mark.svg" alt="">
+  <div><svg class="word" viewBox="0 0 246 30" fill="currentColor" aria-hidden="true"><g transform="translate(7 1) skewX(-13)">
+  <path id="s" d="M31 0H6L1 5v8l4 4h17v4H0v6h25l5-5v-7l-4-4H9V7h22z"/>
+  <path d="M34 0h31v7H53v20h-8V7H34zM69 0h26l5 5v9l-6 4 7 9h-10l-8-11v-3h9V7H77v20h-8zM101 27l16-27h10l11 27h-9L121 8l-10 19zM132 0h32v7h-11v20h-9V7h-9z"/>
+  <path fill-rule="evenodd" d="M172 0h21l6 6v15l-6 6h-21l-6-6V6zm4 7-2 2v9l2 2h13l2-2V9l-2-2z"/>
+  <use href="#s" x="203"/></g></svg>
+  <span>蒼穹戰線</span></div>
+ </div>
+ <nav>
+  <button id="viewAir" aria-label="戰機鑑賞" title="戰機鑑賞"><svg><use href="#i-jet"/></svg><span>戰機鑑賞</span></button>
+  <button data-modal="guide" class="labelBtn" aria-label="操作指南"><svg><use href="#i-guide"/></svg><span>操作指南</span></button><i></i>
+  <button id="audioBtn" aria-label="切換音效" title="切換音效"><svg><use href="#i-sound"/></svg></button>
+  <button data-modal="setup" aria-label="遊戲設定" title="遊戲設定"><svg><use href="#i-gear"/></svg></button>
+  <button class="full" aria-label="全螢幕" title="全螢幕"><svg><use href="#i-full"/></svg></button>
+ </nav>
+ </header>
+ <section id="brief" aria-live="polite">
+  <div id="briefText">
+   <div class="eyebrow"><b class="stripes"></b><span id="missionNo">MISSION 01</span><i></i><span id="kind">攔截作戰</span></div>
+   <h1 id="missionName">峽谷追擊</h1>
+   <p id="summary">追蹤沿峽谷突防的敵機編隊，擊落兩架敵機。</p>
+   <div class="spec" id="spec"></div>
+  </div>
+  <button id="launch" class="primary"><svg><use href="#i-jet"/></svg><strong>開始任務</strong><kbd>ENTER</kbd></button>
+ </section>
+ <footer>
+  <div class="selector"><div class="sectionhead"><h2>選擇任務</h2><span></span><div class="keyhint"><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd>切換</div></div>
+  <div id="missions" role="group" aria-label="選擇任務"></div></div>
+  <div class="utilities">
+   <button class="labelBtn" id="appInfo" data-modal="install" aria-label="安裝遊戲與離線狀態" title="安裝遊戲與離線狀態"><svg><use href="#i-install"/></svg><span>安裝遊戲</span></button>
+   <button class="labelBtn record" data-modal="record"><svg><use href="#i-record"/></svg>飛行紀錄</button>
+  </div>
+ </footer>
+</main>
+<section id="aircraft" role="dialog" aria-labelledby="airTitle" aria-modal="true" hidden>
+  <canvas id="turntable" aria-label="可拖曳旋轉的三維戰機模型" tabindex="0"></canvas>
+  <header>
+    <div class="air-name">
+      <div class="eyebrow"><b class="stripes"></b>STRATOS &nbsp;/&nbsp; 戰機鑑賞</div>
+      <h2 id="airTitle"><span>SF-27A</span> 游隼</h2>
+      <p>雙發匿蹤戰機　<em>027</em></p>
+    </div>
+    <button id="leaveAir" class="cross" aria-label="關閉戰機鑑賞" title="返回任務選擇 Esc"><svg><use href="#i-close"/></svg></button>
+  </header>
+  <div class="air-tools">
+    <button id="jetZoomIn" aria-label="放大戰機" title="放大">＋</button>
+    <button id="jetZoomOut" aria-label="縮小戰機" title="縮小">－</button>
+    <button id="jetReset" aria-label="重設視角" title="重設視角"><svg viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8.5 8.5 0 1 1 2 7"/></svg></button>
+  </div>
+  <div class="air-bottom">
+    <div class="air-angles" role="group" aria-label="觀看角度">
+      <button data-view="front">前側</button><button data-view="side">側面</button><button data-view="aft">後側</button><button data-view="top">俯視</button>
+    </div>
+    <div class="air-hint"><svg viewBox="0 0 28 20" aria-hidden="true"><path d="M6 14C3 13 1 12 1 10q0-5 13-5t13 5q0 5-13 5h-4m3-3-3 3 3 3M14 1v8"/></svg>拖曳旋轉<span>　滾輪縮放</span></div>
+    <button id="burner" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M11 2c5 5 3 8 5 10 2-1 2-3 2-4 2 2 3 5 2 8a8 8 0 0 1-16-2c0-5 4-6 4-9 2 1 2 3 2 5 2-2 2-6 1-8ZM9 21c-2-4 2-5 3-8 3 3 5 6 2 8"/></svg>後燃器</button>
+  </div>
+</section>
+<div id="game" hidden>
+ <canvas id="sky"></canvas><canvas id="world"></canvas><canvas id="hud"></canvas>
+ <div id="gameControls">
+   <button id="swap" aria-label="切換視角" title="切換視角 C"><svg><use href="#i-camera"/></svg></button>
+   <button id="pause" aria-label="暫停" title="暫停 Esc"><svg><use href="#i-pause"/></svg></button>
+ </div>
+ <div id="pad">
+   <div id="stick"><span></span><div></div></div>
+   <div id="throttle"><button data-act="up" aria-label="增加推力">＋</button><button data-act="down" aria-label="減少推力">－</button></div>
+   <div id="weapons"><button data-act="track">追蹤</button><button data-act="target">換目標</button><button data-act="flare">誘餌</button><button data-act="gun">機砲</button><button data-act="missile">飛彈</button></div>
+ </div>
+</div>
+<div id="shade" hidden><section id="panel" role="dialog" aria-modal="true" aria-labelledby="heading"></section></div>
+<div id="flash" role="status" hidden></div>
+<audio loop preload="none" src="media/stratos.mp3" id="score"></audio>
+<script src="flight.js"></script>
+<script src="airframe.js"></script>
+<script src="livery.js"></script>
+<script src="air-render.js"></script>
+<script src="land.js"></script>
+<script src="draw.js"></script>
+<script src="game.js"></script>
+<script src="inspect.js"></script>
+<script src="pwa.js"></script>
+</body></html>
