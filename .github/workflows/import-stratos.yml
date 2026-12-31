@@ -1,0 +1,34 @@
+name: Import STRATOS v1.0.0
+
+# One-time import from the game's original public release.
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/import-stratos.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    if: github.repository == 'BD-CS1/stratos-air-combat' && github.event.before == 'cf1b6c1acdda83bb5afce40eb1a32ab4ffebd811' && github.actor == 'BD-CS1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and commit the initial game files
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$GITHUB_WORKSPACE"
+          test ! -e docs
+          archive="$RUNNER_TEMP/stratos-v1.0.0.zip"
+          curl --fail --silent --show-error --location --proto '=https' --retry 2 --max-time 90 --output "$archive" 'https://stratos-air-combat.bd-one.chatgpt.site/releases/stratos-v1.0.0.zip'
+          echo '58179ec4697509f6f35da955c1667b4fd2c23385e5adf870bcdf341c4a1dd55b  '"$archive" | sha256sum --check
+          unzip -qo "$archive" 'docs/*' 'tools/*' 'tests/*' README.md CHANGELOG.md
+          test -s docs/index.html && test -s docs/sw.js
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- docs tools tests README.md CHANGELOG.md
+          git commit -m "Release STRATOS v1.0.0 with offline missions, SF-27A and flight controls"
+          git push origin HEAD:main
